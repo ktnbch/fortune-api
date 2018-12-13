@@ -1,0 +1,13 @@
+aniso8601==4.0.1
+backports.tempfile==1.0
+backports.weakref==1.0.post1
+Click==7.0
+Flask==1.0.2
+Flask-RESTful==0.3.6
+grizzled-python==1.1.0
+itsdangerous==1.1.0
+Jinja2==2.10
+MarkupSafe==1.1.0
+pytz==2018.7
+six==1.12.0
+Werkzeug==0.14.1
