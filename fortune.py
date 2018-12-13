@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+#
+# Source: https://github.com/goerz/fortune.py
+#
 ############################################################################
 #    Copyright (C) 2008 by Michael Goerz                                   #
 #    http://www.physik.fu-berlin.de/~goerz                                 #
