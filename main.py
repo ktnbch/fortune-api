@@ -1,3 +1,8 @@
+# Copyright: Volker Kettenbach, 2018
+# For license see file LICENSE
+
+# [START gae_python37_app]
+
 from flask import Flask
 from flask_restful import Resource, Api, reqparse
 import fortune
@@ -7,9 +12,12 @@ import os
 app = Flask(__name__)
 api = Api(app)
 
-app.config['FORTUNE_PATH']="fortunes/de:fortunes/en"
-app.config['FORTUNE_PATH_DE']="fortunes/de"
-app.config['FORTUNE_PATH_EN']="fortunes/en"
+app.config['FORTUNE_PATH'] = "fortunes/de:fortunes/en"
+app.config['FORTUNE_PATH_DE'] = "fortunes/de"
+app.config['FORTUNE_PATH_EN'] = "fortunes/en"
+
+if 'GAID' in os.environ:
+    app.config['GAID'] = os.environ['GAID']
 
 
 class API(Resource):
@@ -64,7 +72,7 @@ def index():
         weighted=False,
         max_length=300
     )
-    return render_template('index.html', cookie=cookie)
+    return render_template('index.html', cookie=cookie, gaid=app.config.get('GAID'))
 
 
 @app.route('/info')
@@ -75,8 +83,9 @@ def info():
     for p in fortune_files:
         p = os.path.relpath(p, "fortunes")
         selections.append(p.split("/"))
-    return render_template('info.html', selections=selections)
-
+    return render_template('info.html', selections=selections, gaid=app.config.get('GAID'))
 
 
 api.add_resource(API, '/api/')
+
+# [END gae_python37_app]

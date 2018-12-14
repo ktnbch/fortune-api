@@ -26,6 +26,20 @@
     <!-- Custom styles for this template -->
     <link href="../static/startbootstrap-new-age-gh-pages/css/new-age.min.css" rel="stylesheet">
 
+    {% if gaid %}
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-21266234-25"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', '{{ gaid }}');
+    </script>
+    {% endif %}
+
+
   </head>
 
   <body id="page-top">

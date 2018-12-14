@@ -1,0 +1,18 @@
+version: "3.7"
+services:
+  fortune-api:
+    build: .
+    image: eu.gcr.io/kettenbach-it/fortune-api:1.0.0
+    container_name: fortune-api
+    networks:
+      default:
+        ipv4_address: 192.168.204.116
+    restart: always
+    #environment:
+    #  GA-ID: UA-11111111-11
+
+networks:
+  default:
+    external:
+      name: lan
+

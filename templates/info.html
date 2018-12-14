@@ -26,6 +26,19 @@
     <!-- Custom styles for this template -->
     <link href="/static/startbootstrap-new-age-gh-pages/css/new-age.min.css" rel="stylesheet">
 
+      {% if gaid %}
+      <!-- Global site tag (gtag.js) - Google Analytics -->
+      <script async src="https://www.googletagmanager.com/gtag/js?id=UA-21266234-25"></script>
+      <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+              dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', '{{ gaid }}');
+      </script>
+      {% endif %}
+
   </head>
 
   <body id="page-top">
@@ -78,6 +91,13 @@
             <div class="header-content mx-auto">
               <h1 class="mb-3">Fortune Cookie API</h1>
 
+                <h3>Source</h3>
+                Source code is available at <a href="https://gitlab.com/volkerkettenbach/fortunes-api">https://gitlab.com/volkerkettenbach/fortunes-api</a>
+
+
+                <br><br>
+             <h3>Usage</h3>
+
               <h4>Retrieve a fortune cookie from any category and language</h4>
 
               <br>
@@ -106,7 +126,7 @@
               <h5>Request</h5>
 
               <pre>GET /api/?lang=LANG&categories=CATEGORIES</pre>
-              LANG: One Language<br>
+              LANG: One Language out of {de,en}<br>
               CATEGORIES: one to many categories as comma seperated list.<br><br>
               For a list of valid combinations of language and category see below
 

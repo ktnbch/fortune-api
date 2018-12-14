@@ -1,0 +1,13 @@
+# https://cloud.google.com/appengine/docs/standard/python3/config/appref?hl=de
+runtime: python37
+
+# Edit this if you want Google Analytics:
+#env_variables:
+#  GAID: UA-1111111-11
+
+instance_class: F1
+
+handlers:
+  - url: /
+    script: auto
+    secure: always
